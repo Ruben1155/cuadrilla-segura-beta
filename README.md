@@ -56,7 +56,8 @@ GitHub Pages publica la rama `main`: hay que publicar estando en `main`. Pages t
 | `ui/` | Interfaz, iconos, fuentes, opciones. |
 | `audio/` | Música y efectos generados (sin archivos de sonido). |
 | `servidor/supabase.js` | Sesión anónima, cola de partidas sin señal y llamadas RPC. |
-| `sala.js` | Sala de capacitación (instructor + QR) y marcador nacional. |
+| `sala.js` | Sala de capacitación (instructor + QR). |
+| `marcador.js` | Marcador nacional: podio, tu posición y lo último guardado para ver sin señal. |
 | `certificado.js`, `verificar.js` | Certificado con código y su verificación pública (`?verificar=`). |
 | `progreso.js`, `puntaje.js` | Progreso guardado en el teléfono y cálculo de puntaje. |
 | `mundo/` | Mundo abierto multijugador (`/mundo/`): terreno de Costa Rica, carreteras, tránsito, avatares y la conexión en tiempo real. Usa varios módulos del juego principal. |

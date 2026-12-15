@@ -3952,6 +3952,302 @@ button {
   font-size: 13px;
   color: #5b6b7f;
 }
+/* Marcador nacional (src/marcador.js): solo la lista se desplaza; cabecera, filtros y pie quedan siempre a la vista */
+.modal.modal-marcador {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(720px, calc(100vh - 40px));
+  padding: 22px 28px 16px;
+  gap: 10px;
+}
+.mc-cab {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mc-cab h2 {
+  margin: 4px 0 0;
+}
+.mc-actualizar {
+  padding: 8px 14px;
+  font-size: 20px;
+  line-height: 1;
+}
+.modal-marcador.cargando .mc-actualizar {
+  animation: mc-gira 0.9s linear infinite;
+}
+@keyframes mc-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mc-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.mc-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  margin: 0;
+}
+.mc-chips::-webkit-scrollbar {
+  display: none;
+}
+.mc-chips .chip-dif {
+  flex: none;
+  white-space: nowrap;
+}
+.mc-selects {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+.mc-selects select {
+  min-width: 0;
+  background: #fff;
+  color: var(--tinta);
+}
+.mc-cuerpo {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 2px 4px 4px;
+  margin: 0 -4px;
+  transition: opacity 0.2s;
+}
+.modal-marcador.cargando .mc-cuerpo {
+  opacity: 0.6;
+}
+.mc-aviso {
+  margin: 0 !important;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff4d6;
+  color: #6b4e00 !important;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+.mc-podio {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+.mc-escalon {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: #f1f4f9;
+  color: var(--tinta);
+  min-width: 0;
+}
+.mc-escalon.e0 {
+  background: linear-gradient(160deg, #fff3b0, #ffd627);
+  padding: 14px 10px 16px;
+  box-shadow: 0 8px 22px rgba(201, 150, 0, 0.28);
+}
+.mc-escalon.e1 {
+  background: linear-gradient(160deg, #f4f6f9, #d5dce5);
+}
+.mc-escalon.e2 {
+  background: linear-gradient(160deg, #fbeadb, #e2b48a);
+}
+.mc-escalon.yo {
+  outline: 3px solid var(--azul);
+}
+.mc-titulo {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b4e00;
+}
+.mc-medalla {
+  font-size: 30px;
+  line-height: 1.1;
+}
+.mc-escalon.e0 .mc-medalla {
+  font-size: 40px;
+}
+.mc-nombre {
+  font-weight: 900;
+  font-size: 16px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-escalon.e0 .mc-nombre {
+  font-size: 19px;
+}
+.mc-escalon small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.mc-pts {
+  font-size: 22px;
+  font-weight: 900;
+}
+.mc-escalon.e0 .mc-pts {
+  font-size: 28px;
+}
+.mc-lista li {
+  padding: 8px 14px;
+}
+.mc-lista li .puesto {
+  background: #dde4ee;
+}
+.mc-lista li.yo {
+  outline-offset: -3px;
+  background: #e3efff;
+}
+.mc-pie {
+  display: grid;
+  gap: 6px;
+}
+.mc-yo:empty {
+  display: none;
+}
+.mc-yo {
+  margin: 0 !important;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e3efff;
+  color: var(--tinta) !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+.mc-yo .mc-ver {
+  padding: 2px 12px;
+  margin-left: 6px;
+  font-size: 14px;
+  min-height: 0;
+}
+.mc-acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mc-acciones .marcador-nota {
+  flex: 1;
+  margin: 0;
+}
+/* teléfono en horizontal: todo más compacto para que se vean el podio y varias filas */
+.bajo .modal.modal-marcador {
+  height: calc(100vh - 16px);
+  padding: 10px 16px 8px;
+  gap: 6px;
+  border-radius: 18px;
+}
+.bajo .velo:has(.modal-marcador) {
+  padding: 8px;
+}
+.bajo .mc-cab .kicker {
+  display: none;
+}
+.bajo .mc-cab h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.bajo .mc-cab {
+  align-items: center;
+}
+.bajo .mc-actualizar {
+  padding: 4px 10px;
+  font-size: 16px;
+}
+.bajo .mc-filtros {
+  flex-wrap: nowrap;
+}
+.bajo .mc-chips {
+  flex: 1;
+  min-width: 0;
+}
+.bajo .mc-chips .chip-dif,
+.bajo .mc-selects select {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.bajo .mc-selects select {
+  max-width: 130px;
+}
+.bajo .mc-podio {
+  gap: 6px;
+}
+.bajo .mc-escalon {
+  padding: 4px 6px;
+  gap: 0;
+}
+.bajo .mc-titulo {
+  display: none;
+}
+.bajo .mc-medalla,
+.bajo .mc-escalon.e0 .mc-medalla {
+  font-size: 18px;
+}
+.bajo .mc-nombre,
+.bajo .mc-escalon.e0 .mc-nombre {
+  font-size: 14px;
+}
+.bajo .mc-escalon small {
+  font-size: 11px;
+}
+.bajo .mc-pts,
+.bajo .mc-escalon.e0 .mc-pts {
+  font-size: 17px;
+}
+.bajo .mc-lista {
+  gap: 4px;
+}
+.bajo .mc-lista li {
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.bajo .mc-lista .nom {
+  font-size: 14px;
+}
+.bajo .mc-lista .nom small {
+  display: inline;
+  margin-left: 8px;
+  font-size: 12px;
+}
+.bajo .mc-lista .jor {
+  font-size: 12px;
+}
+.bajo .mc-lista .puesto {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+.bajo .mc-lista .pts {
+  font-size: 17px;
+}
+.bajo .mc-yo {
+  padding: 4px 10px;
+  font-size: 13px !important;
+}
+.bajo .mc-acciones .marcador-nota {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.bajo .mc-acciones .btn {
+  padding: 6px 16px;
+}
 @media (max-width: 700px) {
   .sala-lista li {
     grid-template-columns: 38px 1fr auto;

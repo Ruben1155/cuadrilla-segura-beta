@@ -66,7 +66,8 @@ import { crearInterfaz } from './ui/interfaz.js';
 import { crearPlantel } from './niveles/plantel.js';
 import { crearNivelDucto } from './niveles/ducto.js';
 import { crearPresentacion } from './presentacion.js';
-import { elegirTema, panelSala, pedirSala } from './sala.js';
+import { panelSala, pedirSala } from './sala.js';
+import { abrirMarcador } from './marcador.js';
 import { paginaVerificacion } from './verificar.js';
 import { crearNivelTecho } from './niveles/techo.js';
 import { crearNivelMedia } from './niveles/media-tension.js';
@@ -137,7 +138,7 @@ const ui = crearInterfaz(raiz, {
     guardarPreferencia('volumen', a);
     fijarVolumen(a);
   },
-  alMarcador: () => elegirTema(ui),
+  alMarcador: () => abrirMarcador(ui),
 });
 ui.estado.capacitacion = parametros.has('capacitacion');
 const { jugador, asistente, monitora, peaton } = mundo.personas;

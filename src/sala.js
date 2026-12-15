@@ -1,6 +1,5 @@
 import { escaparHtml } from './util/html.js';
 import { PREFIJO, PROVINCIAS, URL_PUBLICA } from './config.js';
-import { TEMAS } from './datos/normativa.js';
 import { JORNADAS } from './datos/jornadas.js';
 import { svgQr } from './util/qr.js';
 import { iniciarSesion, rpc, sesionGuardada } from './servidor/supabase.js';
@@ -194,79 +193,9 @@ function t5(a, e) {
     })();
   });
 }
-function elegirTema(a) {
-  let e = Object.entries(TEMAS).filter(([, d]) => !d.proximamente);
-  let { m: t, cerrar } = a.modal(
-    `<div class="kicker">Ranking de las capacitaciones \xB7 dificultad T\xE9cnico</div><h2>\u{1F3C6} Marcador</h2>
-    <div class="dif marcador-pestanas"><button class="chip-dif sel" data-tipo="global">Global</button>${e.map(([d, p]) => `<button class="chip-dif" data-tipo="tema" data-valor="${d}">${p.corto}</button>`).join('')}
-      <select id="mj" aria-label="Ranking de una jornada"><option value="">Por jornada\u2026</option>${JORNADAS.map(d => `<option value="${d.clave}">J${d.id} \xB7 ${escaparHtml(d.lugar.split(',')[0])}</option>`).join('')}</select>
-      <select id="mp" aria-label="Provincia"><option value="">Todas las provincias</option>${PROVINCIAS.map(d => `<option>${d}</option>`).join('')}</select></div>
-    <p class="marcador-nota" id="mn"></p><ol class="sala-lista" id="ml"><li class="vacio">Cargando\u2026</li></ol>
-    <div class="fila-reporte"><span style="flex:1"></span><button class="btn amarillo" id="mc">Cerrar</button></div>`,
-    {
-      ancho: 760,
-    },
-  );
-  let i = d => t.querySelector(d);
-  let o = 'global';
-  let r = null;
-  let s = {
-    global: 'Suma de tu mejor puntaje en cada jornada.',
-    tema: 'Suma de tu mejor puntaje del tema en cada jornada que lo evalúa.',
-    jornada: 'Mejor puntaje en esta jornada.',
-  };
-  async function l() {
-    i('#mn').textContent = s[o] + ' Desempate: menos faltas y luego menos tiempo.';
-    i('#ml').innerHTML = '<li class="vacio">Cargando…</li>';
-    try {
-      let d = await rpc('marcador', {
-        p_tipo: o,
-        p_valor: r,
-        p_region: i('#mp').value || null,
-      });
-      i('#ml').innerHTML = d.length
-        ? d
-            .map(
-              p =>
-                `<li class="validado${p.es_yo ? ' yo' : ''}${p.puesto <= 3 ? ' podio' + (p.puesto - 1) : ''}"><b class="puesto">${p.puesto}</b><span class="nom">${escaparHtml(p.nombre)}${p.es_yo ? ' (tú)' : ''}<small>${escaparHtml(p.region)}</small></span><span class="jor">${p.jornadas} jornada${p.jornadas == 1 ? '' : 's'} \xB7 ${p.faltas} falta${p.faltas == 1 ? '' : 's'}</span><span class="pts">${Wh(p.puntos)}</span></li>`,
-            )
-            .join('')
-        : '<li class="vacio">Todavía no hay resultados validados.</li>';
-    } catch (d) {
-      i('#ml').innerHTML = `<li class="vacio">${escaparHtml(su(d))}</li>`;
-    }
-  }
-  let c = d => {
-    t.querySelectorAll('.marcador-pestanas .chip-dif').forEach(p => {
-      p.classList.toggle('sel', p === d);
-      p.setAttribute('aria-pressed', p === d);
-    });
-  };
-  t.querySelectorAll('.marcador-pestanas .chip-dif').forEach(
-    d =>
-      (d.onclick = () => {
-        c(d);
-        i('#mj').value = '';
-        o = d.dataset.tipo;
-        r = d.dataset.valor ?? null;
-        l();
-      }),
-  );
-  i('#mj').onchange = () => {
-    if (i('#mj').value) {
-      c(null);
-      o = 'jornada';
-      r = i('#mj').value;
-      l();
-    }
-  };
-  i('#mp').onchange = l;
-  i('#mc').onclick = cerrar;
-  l();
-}
 const fechaLarga = a =>
   new Date(a).toLocaleDateString('es-CR', {
     dateStyle: 'long',
   });
 const indiceJornada = a => JORNADAS.findIndex(e => e.clave === a.clave);
-export { elegirTema, fechaLarga, indiceJornada, panelSala, pedirSala };
+export { fechaLarga, indiceJornada, panelSala, pedirSala };

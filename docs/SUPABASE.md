@@ -49,7 +49,7 @@ Todas se llaman con `POST rest/v1/rpc/<nombre>` y el token del usuario. Los nomb
 | Función | Parámetros | Devuelve | Dónde |
 | --- | --- | --- | --- |
 | `registrar_partida` | `p_codigo` (sala o null), `p_clave` (jornada), `p_version`, `p_dificultad`, `p_eventos` (json), `p_tiempo` (s, entero) | resultado; si llama muy seguido, falla con un mensaje que contiene «demasiado rápido» y el juego reintenta a los 11 s | `servidor/supabase.js` (cola sin señal) |
-| `marcador` | `p_tipo` (`global` / `tema` / `jornada`), `p_valor` (tema o clave de jornada), `p_region` (provincia o null) | filas `{puesto, nombre, region, jornadas, faltas, puntos, es_yo}` | `sala.js` → botón 🏆 Marcador |
+| `marcador` | `p_tipo` (`global` / `tema` / `jornada`), `p_valor` (tema o clave de jornada), `p_region` (provincia o null) | filas `{puesto, nombre, region, jornadas, faltas, puntos, es_yo}` | `marcador.js` (botón 🏆 del menú) |
 | `crear_sala` | — | código de sala (texto) | `sala.js` (instructor) |
 | `unirse_sala` | `p_codigo`, `p_nombre`, `p_region` | datos de la sala | `sala.js` (`?sala=CODIGO`) |
 | `estado_sala` | `p_codigo` | filas `{usuario, nombre, region, jornadas, puntos, estado}`; `estado` = `pendiente` / `validado` / `rechazado` | panel del instructor (cada 5 s) |
